@@ -106,67 +106,73 @@ export class Prices implements OnDestroy {
     {
       id: 'one-month',
       value: 'One Month Plan',
-      tierLabel: 'Foundation',
+      tierLabel: 'One Month Plan',
       tierClass: 'text-[#706268]',
       durationBadge: '4 Weeks',
-      title: 'One Month Plan',
+      title: 'Blissful Awakening',
       description:
-        'Ideal for building a calm evening routine, releasing daily tension, and learning core Face Yoga & breath habits.',
-      priceLabel: 'Rs 999/-',
-      periodLabel: '/ 1 month',
-      savingsLabel: 'All-inclusive evening wellness access',
-      amountInPaise: 99900,
+        'Your introduction to holistic wellness, self-discovery and mindful living.',
+      priceLabel: 'Rs 1999/-',
+      periodLabel: 'Face Yoga for Upper Face',
+      savingsLabel: ' Early Bird: Rs 500/- discount before 3rd December 2026',
+      amountInPaise: 199900,
       ctaLabel: 'Select 1-Month Plan',
       cardClass: 'bg-white border border-[#E6DCDA] rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xs',
       priceClass: 'font-display text-4xl font-semibold text-[#2A2226] tabular-nums',
       buttonClass:
         'w-full inline-flex items-center justify-center px-5 py-3.5 text-sm font-medium text-[#2A2226] bg-[#FAF8F6] hover:bg-[#F3ECEA] border border-[#D8CAC6] rounded-lg transition-colors min-h-[44px] cursor-pointer',
       features: [
-        { boldPrefix: '12 Guided Live Sessions', text: ' (3 sessions per week · 8:00 PM – 9:00 PM IST)' },
-        { boldPrefix: 'Chanting & Sukshma Vyayama', text: ' for neck, shoulder & posture relief' },
-        { boldPrefix: 'Foundational Face Yoga', text: ' exercises & relaxing jaw/brow massages' },
-        { boldPrefix: 'Prana Awakening', text: ' evening breathwork for deeper sleep' },
-        { boldPrefix: '', text: 'Weekly practice notes & participant WhatsApp group support' },
-      ],
+        { boldPrefix: '12/12/26', text: ' Fabulous Forehead Challenge' },
+        { boldPrefix: '19/12/26', text: 'Enticing Eyebrow Challenge' },
+        { boldPrefix: '26/12/26', text: 'Elegant Eyes Challenge' },
+        { boldPrefix: '02/01/2027', text: 'Revision of the three weeks classes taken and Q&A session' },        
+      ],            
+      
     },
     {
       id: 'two-months',
       value: 'Two Months Plan',
-      tierLabel: 'Renewal',
+      tierLabel: 'Two Months Plan',
       tierClass: 'text-[#4E6857]',
       durationBadge: '8 Weeks',
-      title: 'Two Months Plan',
+      title: 'Blissful Transformation',
       description:
-        'Designed for deeper muscle memory, visible facial radiance, and steadier emotional balance through busy weeks.',
-      priceLabel: 'Rs 1,799/-',
-      periodLabel: '/ 2 months',
-      savingsLabel: 'Save Rs 199/- compared to monthly',
-      amountInPaise: 179900,
+        'A deeper journey towards emotional balance, inner healing and persnal growth.',
+      priceLabel: 'Rs 3,999/-',
+      periodLabel: 'Face Yoga for Upper Face and for the Mid Face',
+      savingsLabel: ' Early Bird: Rs 500/- discount before 3rd December 2026',
+      amountInPaise: 399900,
       ctaLabel: 'Select 2-Month Plan',
       cardClass: 'bg-white border border-[#E6DCDA] rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xs',
       priceClass: 'font-display text-4xl font-semibold text-[#2A2226] tabular-nums',
       buttonClass:
         'w-full inline-flex items-center justify-center px-5 py-3.5 text-sm font-medium text-[#2A2226] bg-[#FAF8F6] hover:bg-[#F3ECEA] border border-[#D8CAC6] rounded-lg transition-colors min-h-[44px] cursor-pointer',
       features: [
-        { boldPrefix: '24 Guided Live Sessions', text: ' across two full months of practice' },
-        { boldPrefix: 'Progressive Sukshma Vyayama', text: ' sequences for joint mobility & stamina' },
-        { boldPrefix: 'Complete Face Yoga & Lymphatic Massage', text: ' routines for natural glow' },
-        { boldPrefix: 'Extended Chanting & Prana Awakening', text: ' for stress resilience' },
-        { boldPrefix: '', text: 'Bi-weekly check-ins, routine sheets & priority Q&A with Dr. Rekha Rani' },
+        { boldPrefix: '12/12/26', text: ' Fabulous Forehead Challenge' },
+        { boldPrefix: '19/12/26', text: 'Enticing Eyebrow Challenge' },
+        { boldPrefix: '26/12/26', text: 'Elegant Eyes Challenge' },
+        { boldPrefix: '02/01/2027', text: 'Revision of the three weeks classes taken and Q&A session' },
+        { boldPrefix: '09/01/2027', text: ' Cherubic Cheeks Challenge' },
+        { boldPrefix: '16/01/2027', text: ' Smooth Nasolabial Folds Challenge' },
+        { boldPrefix: '23/01/2027', text: ' Luscious Lips Challenge' },
+        { boldPrefix: '30/01/2027', text: ' Revision of the three weeks classes taken and Q&A session' },
+        
       ],
+      
+      
     },
     {
       id: 'three-months',
       value: 'Three Months Plan',
-      tierLabel: 'Comprehensive Experience · Starts 12 Dec',
+      tierLabel: 'Three Months Plan',
       tierClass: 'text-[#8E4A5C]',
-      durationBadge: '3 Months · Zoom @ 8:30 PM',
-      title: 'Three Months Plan',
+      durationBadge: '12 Weeks',
+      title: 'Blissful Mastery',
       description:
-        'Comprehensive holistic experience combining Chanting, Sukshma Vyayama, and Prana Awareness, commencing 12th December at 8:30 PM on Zoom.',
+        'An immersive journey towards holistic well-being, self-empowerment and lasting lifestyle transformation',
       priceLabel: 'Rs 5,999/-',
-      periodLabel: '(3rd Month · Rs 1,999 / Rs 3,999 / Rs 5,999)',
-      savingsLabel: 'Early Bird: Rs 500/- discount before 3rd December 2027',
+      periodLabel: 'Face Yoga for Upper Face, Mid Face, and lower face',
+      savingsLabel: 'Early Bird: Rs 500/- discount before 3rd December 2026',
       amountInPaise: 599900,
       ctaLabel: 'Select 3-Month Plan',
       highlighted: true,
@@ -176,40 +182,47 @@ export class Prices implements OnDestroy {
       buttonClass:
         'w-full inline-flex items-center justify-center px-5 py-3.5 text-sm font-medium text-white bg-[#8E4A5C] hover:bg-[#753949] rounded-lg transition-colors min-h-[44px] cursor-pointer',
       features: [
-        { boldPrefix: '1 Live Session / Week + 2 Recordings', text: ' commencing 12th December at 8:30 PM on Zoom' },
-        { boldPrefix: '1st Month (Upper Face):', text: ' Rs 1,999 — Forehead, Eyebrow, Eyes + Revision & Q&A' },
-        { boldPrefix: '2nd Month (Mid Face):', text: ' Rs 3,999 — Cheeks, Nasolabial Folds, Lips + Revision & Q&A' },
-        { boldPrefix: '3rd Month (Lower Face):', text: ' Rs 5,999 — Jawline, Chin, Swan Neck + Revision & Q&A' },
-        { boldPrefix: 'Early Bird Offer:', text: ' Rs 500 discount on payment before 3rd December 2027' },
+        { boldPrefix: '12/12/26', text: ' Fabulous Forehead Challenge' },
+        { boldPrefix: '19/12/26', text: 'Enticing Eyebrow Challenge' },
+        { boldPrefix: '26/12/26', text: 'Elegant Eyes Challenge' },
+        { boldPrefix: '02/01/2027', text: 'Revision of the three weeks classes taken and Q&A session' },
+        { boldPrefix: '09/01/2027', text: ' Cherubic Cheeks Challenge' },
+        { boldPrefix: '16/01/2027', text: ' Smooth Nasolabial Folds Challenge' },
+        { boldPrefix: '23/01/2027', text: ' Luscious Lips Challenge' },
+        { boldPrefix: '30/01/2027', text: ' Revision of the three weeks classes taken and Q&A session' },
+        { boldPrefix: '06/02/2027', text: ' Chiselled Jawline Challenge' },
+        { boldPrefix: '13/02/2027', text: ' Defined Chin Challenge' },
+        { boldPrefix: '20/02/2027', text: ' Swan Neck Challenge' },
+        { boldPrefix: '27/02/2027', text: ' Revision of the three weeks classes taken and Q&A session' },        
       ],
     },
   ];
 
   comparisonRows: PlanComparisonRow[] = [
-    { feature: 'Duration', oneMonth: '4 Weeks', twoMonths: '8 Weeks', threeMonths: '3 Months (Dec–Feb)' },
+    { feature: 'Duration', oneMonth: '4 Weeks', twoMonths: '8 Weeks', threeMonths: '12 weeks (Dec–Feb)' },
     {
-      feature: 'Session Format',
-      oneMonth: '12 Live Sessions',
-      twoMonths: '24 Live Sessions',
-      threeMonths: '1 Live/Wk + 2 Recordings (8:30 PM Zoom)',
+      feature: 'Session Format with Recording',
+      oneMonth: '4 Live Sessions ',
+      twoMonths: '8 Live Sessions',
+      threeMonths: '12 Live sessions',
     },
     {
       feature: 'Core Focus',
-      oneMonth: 'Foundation & Breath',
-      twoMonths: 'Progressive & Lymphatic',
+      oneMonth: 'Upper Face + Revision & Q&A',
+      twoMonths: 'Uppr Face & Mid Face + Revision & Q&A',
       threeMonths: 'Upper, Mid & Lower Face + Revision & Q&A',
     },
     {
       feature: 'Special Offer',
-      oneMonth: 'Standard Access',
-      twoMonths: 'Weekly Notes & Support',
-      threeMonths: 'Rs 500 Early Bird Discount (< 3 Dec 2027)',
+      oneMonth: 'Rs 500 Early Bird Discount (< 3 Dec 2026)',
+      twoMonths: 'Rs 500 Early Bird Discount (< 3 Dec 2026)',
+      threeMonths: 'Rs 500 Early Bird Discount (< 3 Dec 2026)',
     },
     {
       feature: 'Plan Fee',
-      oneMonth: 'Rs 999/-',
-      twoMonths: 'Rs 1,799/-',
-      threeMonths: 'Rs 1,999 / Rs 3,999 / Rs 5,999',
+      oneMonth: 'Rs 1,999/-',
+      twoMonths: 'Rs 3,999/-',
+      threeMonths: 'Rs 5,999',
       isFeeRow: true,
     },
   ];
@@ -247,6 +260,19 @@ export class Prices implements OnDestroy {
     this.selectedPlanValue.set(value);
   }
 
+// Early bird applies strictly before 3rd December 2026 (local time)
+private readonly earlyBirdCutoff = new Date(2026, 11, 3, 0, 0, 0, 0);
+private readonly earlyBirdDiscountPaise = 50000; // Rs 500 = 50,000 paise
+
+isEarlyBirdActive(now: Date = new Date()): boolean {
+  return now < this.earlyBirdCutoff;
+}
+
+getEffectiveAmountInPaise(plan: WellnessPlanOption, now: Date = new Date()): number {
+  const discounted = plan.amountInPaise - this.earlyBirdDiscountPaise;
+  return this.isEarlyBirdActive(now) ? Math.max(discounted, 100) : plan.amountInPaise;
+}
+
   async onEnrollSubmit(): Promise<void> {
     this.errorMessage.set(null);
 
@@ -272,18 +298,23 @@ export class Prices implements OnDestroy {
       return;
     }
 
+    const effectiveAmountInPaise = this.getEffectiveAmountInPaise(plan);
+    const earlyBirdApplied = this.isEarlyBirdActive();
+
     const payload = {
       fullName,
       email,
       whatsappNumber,
-      amount: plan.amountInPaise,
+      amount: effectiveAmountInPaise,
+      originalAmount: plan.amountInPaise,
+      earlyBirdApplied,
       coursename: plan.value,
       language: 'English',
     };
-
+    // https://blissfulholistichub.com
     this.submitting.set(true);
     try {
-      const response = await fetch('https://blissfulholistichub.com/api/register', {
+      const response = await fetch('http://localhost:3000/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
