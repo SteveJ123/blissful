@@ -227,7 +227,7 @@ export class Prices implements OnDestroy {
     },
   ];
 
-  selectedPlan = computed<WellnessPlanOption>(() => {
+  selectedPlan = computed<any>(() => {
     return this.plans.find((p) => p.value === this.selectedPlanValue()) ?? this.plans[2];
   });
 
@@ -311,10 +311,13 @@ getEffectiveAmountInPaise(plan: WellnessPlanOption, now: Date = new Date()): num
       coursename: plan.value,
       language: 'English',
     };
-    // https://blissfulholistichub.com
+    // http://localhost:3000 
     this.submitting.set(true);
+    
+    // localStorage.setItem('register', JSON.stringify(plan));
+    // window.location.href = '/thank-you';
     try {
-      const response = await fetch('http://localhost:3000/api/register', {
+      const response = await fetch('https://blissfulholistichub.com/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -353,8 +356,10 @@ getEffectiveAmountInPaise(plan: WellnessPlanOption, now: Date = new Date()): num
               });
               const verifyData = await verifyRes.json();
               if (verifyRes.ok && verifyData.success) {
-                localStorage.setItem('register', 'register');
-                window.location.href = '/thank-you.html';
+              //   localStorage.setItem('register', JSON.stringify(plan));
+              // window.location.href = '/thank-you';
+                localStorage.setItem('register', JSON.stringify(plan));
+                window.location.href = '/thank-you';
               } else {
                 this.errorMessage.set(verifyData.message || 'Payment verification failed.');
               }
