@@ -1,0 +1,326 @@
+<div
+  (keydown.escape)="closePlanModal()"
+  class="min-h-screen bg-[#FAF8F6] text-[#2A2226] antialiased selection:bg-[#8E4A5C]/15 selection:text-[#2A2226]"
+>
+<app-nav></app-nav>
+
+<section  
+  aria-labelledby="contact-heading"
+  class="bg-[#FAF8F6] text-[#2A2226] py-14 lg:py-20 selection:bg-[#8E4A5C]/15 selection:text-[#2A2226]"
+>  
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Top Bar / Back Navigation -->
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <a
+        routerLink="/"
+        class="inline-flex items-center gap-2 text-sm font-medium text-[#5A4E53] hover:text-[#2A2226] transition-colors"
+      >
+        <span>← Back to Home</span>
+      </a>
+
+      <button
+        type="button"
+        (click)="goToPrices()"
+        class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white bg-[#8E4A5C] hover:bg-[#753949] rounded-lg transition-colors min-h-[40px] cursor-pointer"
+      >
+        View Plans & Prices
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <!-- Left Column: Direct Contact Details & Google Maps Link -->
+      <div class="lg:col-span-5">
+        <p class="text-sm font-medium text-[#8E4A5C] mb-2">
+          For Further Information Please Contact
+        </p>
+
+        <h1
+          id="contact-heading"
+          class="font-display text-[#2A2226] tracking-tight leading-tight"
+          style="font-size: clamp(1.85rem, 3vw, 2.65rem); text-wrap: balance;"
+        >
+          Dr. K Rekha Rani
+        </h1>
+
+        <p class="mt-3 text-base text-[#5A4E53] leading-relaxed">
+          Have questions about batch timings, Face Yoga, Sukshma Vyayama, Chanting, or Prana Awakening? Reach out
+          directly or send an inquiry.
+        </p>
+
+        <div class="mt-8 bg-white border border-[#E6DCDA] rounded-2xl p-6 space-y-5 shadow-2xs">
+          <div>
+            <p class="text-xs font-medium text-[#706268]">Program Trainer</p>
+            <p class="mt-1 text-base font-semibold text-[#2A2226]">Dr. K Rekha Rani</p>
+            <p class="text-xs text-[#5A4E53] mt-0.5">Blissful Holistic Hub</p>
+          </div>
+
+          <div class="pt-4 border-t border-[#E6DCDA]">
+            <p class="text-xs font-medium text-[#706268]">Timings</p>
+            <p class="mt-1 text-sm font-semibold text-[#2A2226]">10 am to 7 pm</p>
+            <p class="text-xs text-[#8E4A5C] font-medium mt-0.5">Sundays are holidays</p>
+          </div>
+
+          <div class="pt-4 border-t border-[#E6DCDA]">
+            <p class="text-xs font-medium text-[#706268]">Mobile Number</p>
+            <div class="mt-1 flex flex-wrap items-center gap-3">
+              <a
+                href="tel:+919885160094"
+                class="inline-flex items-center text-lg font-semibold text-[#8E4A5C] hover:text-[#753949] hover:underline underline-offset-4 tabular-nums min-h-[40px]"
+              >
+                9885160094
+              </a>
+              <button
+                type="button"
+                (click)="copyPhoneNumber()"
+                class="px-3 py-1 text-xs font-medium rounded-lg bg-[#F3ECEA] border border-[#E6DCDA] text-[#5A4E53] hover:text-[#2A2226] transition-colors cursor-pointer"
+              >
+                {{ copiedPhone() ? 'Copied' : 'Copy' }}
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-[#E6DCDA]">
+            <p class="text-xs font-medium text-[#706268]">Email Address</p>
+            <a
+              href="mailto:rekhasarat2304@gmail.com"
+              class="mt-1 inline-flex items-center text-base font-medium text-[#2A2226] hover:text-[#8E4A5C] hover:underline underline-offset-4 break-all min-h-[40px]"
+            >
+              rekhasarat2304@gmail.com
+            </a>
+          </div>
+
+          <div class="pt-4 border-t border-[#E6DCDA]">
+            <!-- <p class="text-xs font-medium text-[#706268]">Location</p> -->
+            <!-- <p class="mt-1 text-sm font-medium text-[#2A2226]">{{ locationLabel }}</p> -->
+             <!-- Dr.K. Rekha Rani
+Dental clinic & Periodontal centre, First floor, Jayanthi Super Speciality Hospital, SR Nagar, Hyderabad-38
+Landline no: 04027660094 -->
+            <!-- <a
+              [href]="googleMapsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#8E4A5C] bg-[#F3ECEA] hover:bg-[#EAE0DD] border border-[#E6DCDA] rounded-lg transition-colors"
+            >
+              <span>Open in Google Maps</span>
+              <span aria-hidden="true">↗</span>
+            </a> -->
+            <p class="text-xs font-medium text-[#706268]">Location Address</p>
+  <address class="mt-1 not-italic text-sm text-[#2A2226] leading-relaxed">
+    <strong class="font-semibold">Dr. K. Rekha Rani</strong><br />
+    Dental Clinic & Periodontal Centre,<br />
+    First Floor, Jayanthi Super Speciality Hospital,<br />
+    SR Nagar, Hyderabad - 500038
+  </address>
+
+  <div class="mt-3">
+    <p class="text-xs font-medium text-[#706268]">Landline Number</p>
+    <a
+      href="tel:+914027660094"
+      class="mt-0.5 inline-flex items-center text-base font-semibold text-[#8E4A5C] hover:text-[#753949] hover:underline underline-offset-4 tabular-nums min-h-[36px]"
+    >
+      040-27660094
+    </a>
+  </div>
+          </div>
+
+          <div class="pt-4 border-t border-[#E6DCDA] flex items-center justify-between gap-4">
+            <span class="text-xs text-[#5A4E53]">Looking for plan durations & fees?</span>
+            <button
+              type="button"
+              (click)="goToPrices()"
+              class="text-xs font-semibold text-[#8E4A5C] hover:text-[#753949] hover:underline underline-offset-4 cursor-pointer"
+            >
+              Compare Prices →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Contact & Inquiry Form -->
+      <div class="lg:col-span-7 bg-white border border-[#E6DCDA] rounded-2xl p-6 sm:p-8 shadow-2xs">
+        <h2 class="font-display text-2xl sm:text-3xl text-[#2A2226]">
+          Send a Message or Inquiry
+        </h2>
+        <p class="mt-2 text-sm text-[#5A4E53] leading-relaxed">
+          Share your details and wellness goals so we can guide you to the right batch or plan.
+        </p>
+
+        @if (!submitted()) {
+          <form (ngSubmit)="submitInquiry()" novalidate class="mt-6 space-y-5">
+            <div>
+              <label for="contact-name" class="block text-sm font-medium text-[#2A2226] mb-1.5">
+                Full Name
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                [(ngModel)]="form.name"
+                required
+                autocomplete="name"
+                placeholder="Enter your full name"
+                class="w-full px-4 py-3 text-sm text-[#2A2226] bg-[#FAF8F6] border border-[#D8CAC6] rounded-lg focus:outline-none focus:border-[#8E4A5C] focus:ring-2 focus:ring-[#8E4A5C]/20 min-h-[44px]"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="contact-phone" class="block text-sm font-medium text-[#2A2226] mb-1.5">
+                  Mobile Number
+                </label>
+                <input
+                  id="contact-phone"
+                  name="phone"
+                  type="tel"
+                  [(ngModel)]="form.phone"
+                  required
+                  autocomplete="tel"
+                  placeholder="10-digit mobile number"
+                  class="w-full px-4 py-3 text-sm text-[#2A2226] bg-[#FAF8F6] border border-[#D8CAC6] rounded-lg tabular-nums focus:outline-none focus:border-[#8E4A5C] focus:ring-2 focus:ring-[#8E4A5C]/20 min-h-[44px]"
+                />
+              </div>
+
+              <div>
+                <label for="contact-email" class="block text-sm font-medium text-[#2A2226] mb-1.5">
+                  Email Address
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  [(ngModel)]="form.email"
+                  required
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  class="w-full px-4 py-3 text-sm text-[#2A2226] bg-[#FAF8F6] border border-[#D8CAC6] rounded-lg focus:outline-none focus:border-[#8E4A5C] focus:ring-2 focus:ring-[#8E4A5C]/20 min-h-[44px]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="contact-interest" class="block text-sm font-medium text-[#2A2226] mb-1.5">
+                Topic / Plan Interest
+              </label>
+              <select
+                id="contact-interest"
+                name="interest"
+                [(ngModel)]="form.interest"
+                class="w-full px-4 py-3 text-sm text-[#2A2226] bg-[#FAF8F6] border border-[#D8CAC6] rounded-lg focus:outline-none focus:border-[#8E4A5C] focus:ring-2 focus:ring-[#8E4A5C]/20 min-h-[44px]"
+              >
+                <option value="Awakening, Transformation & Mastery Plans">Awakening, Transformation & Mastery Plans</option>
+                <option value="Face Yoga & Massages">Face Yoga & Massages</option>
+                <option value="Sukshma Vyayama & Prana Awakening">Sukshma Vyayama & Prana Awakening</option>
+                <option value="General Batch & Schedule Question">General Batch & Schedule Question</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="contact-message" class="block text-sm font-medium text-[#2A2226] mb-1.5">
+                Message (Optional)
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                [(ngModel)]="form.message"
+                placeholder="Let us know your preferred batch timing or any questions..."
+                class="w-full px-4 py-3 text-sm text-[#2A2226] bg-[#FAF8F6] border border-[#D8CAC6] rounded-lg focus:outline-none focus:border-[#8E4A5C] focus:ring-2 focus:ring-[#8E4A5C]/20"
+              ></textarea>
+            </div>
+
+            @if (errorMessage()) {
+              <div
+                role="alert"
+                class="p-3.5 rounded-lg bg-[#FDF2F4] border border-[#E5B8C2] text-sm text-[#8E2A3F]"
+              >
+                {{ errorMessage() }}
+              </div>
+            }
+
+            <div class="flex flex-wrap items-center gap-4">
+              <button
+                type="submit"
+                [disabled]="submitting()"
+                class="w-full sm:w-auto px-6 py-3.5 text-sm font-medium text-white bg-[#8E4A5C] hover:bg-[#753949] rounded-lg transition-colors min-h-[44px] disabled:opacity-60 cursor-pointer"
+              >
+                {{ submitting() ? 'Sending...' : 'Send Inquiry' }}
+              </button>
+
+              <button
+                type="button"
+                (click)="goToPrices()"
+                class="w-full sm:w-auto px-5 py-3.5 text-sm font-medium text-[#2A2226] border border-[#D8CAC6] hover:bg-[#F3ECEA] rounded-lg transition-colors min-h-[44px] cursor-pointer"
+              >
+                Compare Prices
+              </button>
+            </div>
+          </form>
+        } @else {
+          <div class="mt-6 p-6 rounded-xl bg-[#F3ECEA] border border-[#E6DCDA]">
+            <p class="text-xs font-semibold text-[#4E6857]">Inquiry Recorded</p>
+            <h3 class="mt-1 text-2xl font-semibold text-[#2A2226]">
+              Thank you, {{ form.name }}
+            </h3>
+            <p class="mt-2 text-sm text-[#5A4E53] leading-relaxed">
+              Your inquiry regarding <strong>{{ form.interest }}</strong> is ready. You can also reach Dr. K Rekha Rani
+              directly by email or phone for faster assistance.
+            </p>
+
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+              <a
+                href="mailto:rekhasarat2304@gmail.com"
+                class="inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-white bg-[#8E4A5C] hover:bg-[#753949] rounded-lg transition-colors min-h-[44px]"
+              >
+                Email Dr. K Rekha Rani
+              </a>
+              <a
+                href="tel:+919885160094"
+                class="inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-[#2A2226] bg-white border border-[#D8CAC6] hover:bg-[#FAF8F6] rounded-lg transition-colors min-h-[44px] tabular-nums"
+              >
+                Call 9885160094
+              </a>
+              <button
+                type="button"
+                (click)="resetForm()"
+                class="px-4 py-3 text-sm font-medium text-[#5A4E53] hover:text-[#2A2226] hover:underline underline-offset-4 min-h-[44px] cursor-pointer"
+              >
+                Send Another Message
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>    
+  </div>
+  <!-- Embedded Google Map Below Card -->
+          <div class="max-w-6xl  mx-auto mt-6 rounded-2xl overflow-hidden shadow-2xs px-4 sm:px-6 lg:px-8">
+            <div class="aspect-[16/10] w-full bg-[#F3ECEA]">
+              <!-- <iframe
+                [src]="googleMapsUrl"
+                title="Google Map location for Blissful Holistic Hub"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe> -->
+              <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.3587868280465!2d78.44143369999999!3d17.4425334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb910034269179%3A0x8ccf1e13a7c475e3!2sJayanthi%20Super%20Specialty%20Hospital!5e0!3m2!1sen!2sin!4v1796032719728!5m2!1sen!2sin" style="border:0;"
+              class="w-full h-full border-0"
+               allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+            <div class="px-4 py-3 border-t border-[#E6DCDA] flex items-center justify-between gap-3 text-xs">
+              <span class="text-[#5A4E53] truncate">{{ locationLabel }}</span>
+              <a
+                [href]="googleMapsUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-[#8E4A5C] hover:underline whitespace-nowrap shrink-0"
+              >
+                Larger Map ↗
+              </a>
+            </div>
+          </div>
+          
+</section>
+<app-footer></app-footer>
+</div>

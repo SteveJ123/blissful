@@ -1,7 +1,10 @@
-import { Component, OnDestroy, signal } from '@angular/core';
+import { Component, inject, OnDestroy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
+import { Nav } from '../../nav/nav';
+import { Footer } from '../../footer/footer';
 
 declare global {
   interface Window {
@@ -28,7 +31,7 @@ interface FaqItem {
 }
 
 @Component({
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, Nav, Footer],
   selector: 'app-blissful-holistic-hub.component',
   styleUrl: './blissful-holistic-hub.component.css',
   templateUrl: './blissful-holistic-hub.component.html',
@@ -37,6 +40,8 @@ export class BlissfulHolisticHubComponent {
   // Navigation & Modal state
   mobileMenuOpen = signal(false);
   registerModalOpen = signal(false);
+
+  private router = inject(Router);
 
   // Before & After comparison state
   comparisonMode = signal<'side-by-side' | 'slider'>('side-by-side');
@@ -169,10 +174,11 @@ export class BlissfulHolisticHubComponent {
   }
 
   openRegisterModal(): void {
-    this.closeMobileMenu();
-    this.modalError.set(null);
-    this.registerModalOpen.set(true);
-    document.body.style.overflow = 'hidden';
+    // this.closeMobileMenu();
+    // this.modalError.set(null);
+    // this.registerModalOpen.set(true);
+    // document.body.style.overflow = 'hidden';
+    this.router.navigate(['/prices']);
   }
 
   closeRegisterModal(): void {

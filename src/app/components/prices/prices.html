@@ -3,7 +3,7 @@
   class="min-h-screen bg-[#FAF8F6] text-[#2A2226] antialiased selection:bg-[#8E4A5C]/15 selection:text-[#2A2226]"
 >
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-[#FAF8F6]/95 backdrop-blur-md border-b border-[#E6DCDA]">
+  <!-- <header class="sticky top-0 z-40 bg-[#FAF8F6]/95 backdrop-blur-md border-b border-[#E6DCDA]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
       <a
         routerLink="/"
@@ -47,8 +47,7 @@
           Plans
         </a>
         <a
-          routerLink="/"
-          fragment="contact"
+          routerLink="/contact"          
           class="hover:text-[#2A2226] hover:underline underline-offset-4 decoration-[#8E4A5C] transition-colors whitespace-nowrap shrink-0 py-2"
         >
           Contact
@@ -118,8 +117,8 @@
             Plans
           </a>
           <a
-            routerLink="/"
-            fragment="contact"
+            /* routerLink="/" */
+            routerLink="/contact"            
             (click)="closeMobileMenu()"
             class="px-3 py-3 text-base font-medium text-[#2A2226] hover:bg-[#F3ECEA] rounded-lg min-h-[44px] flex items-center"
           >
@@ -135,8 +134,9 @@
         </nav>
       </div>
     }
-  </header>
+  </header> -->
 
+  <app-nav></app-nav>
   <main>
     <!-- Hero / Page Header -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 lg:pt-16 lg:pb-12 text-center">
@@ -440,90 +440,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-[#E6DCDA] bg-[#FAF8F6] py-10">
-    <div
-      class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
-    >
-      <div>
-        <p class="font-display text-xl text-[#2A2226]">Blissful Holistic Hub</p>
-        <p class="mt-1 text-xs text-[#5A4E53] tabular-nums">
-          Three Day Program (Open for Women & Men) · Nov 23, 25 & 27 · 8:00 PM – 9:00 PM · Rs 299/-
-        </p>
-      </div>
-
-      <nav aria-label="Footer" class="flex flex-wrap items-center gap-6 text-sm text-[#5A4E53]">
-        <a routerLink="/" fragment="before-after" class="hover:text-[#2A2226] whitespace-nowrap">Before & After</a>
-        <a routerLink="/" fragment="practices" class="hover:text-[#2A2226] whitespace-nowrap">Practices</a>
-        <a routerLink="/" fragment="schedule" class="hover:text-[#2A2226] whitespace-nowrap">Schedule</a>
-
-        <div class="flex items-center gap-4 text-[#5A4E53]">
-          <a
-            href="https://www.instagram.com/dr_rekha_2310"
-            target="_blank"
-            rel="noopener"
-            aria-label="Instagram"
-            class="hover:text-[#2A2226] transition"
-          >
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path
-                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
-              />
-            </svg>
-          </a>
-          <a
-            href="https://www.facebook.com/rekha.rani.7140"
-            target="_blank"
-            rel="noopener"
-            aria-label="Facebook"
-            class="hover:text-[#2A2226] transition"
-          >
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path
-                d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.378 14.5 5 15.5 5H18V0h-3.808C10.59 0 9 1.581 9 4.75V8z"
-              />
-            </svg>
-          </a>
-          <a
-            href="https://www.youtube.com/@rekharani7975"
-            target="_blank"
-            rel="noopener"
-            aria-label="YouTube"
-            class="hover:text-[#2A2226] transition"
-          >
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path
-                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
-              />
-            </svg>
-          </a>
-        </div>
-
-        <a href="tel:+919885160094" class="hover:text-[#2A2226] tabular-nums whitespace-nowrap">9885160094</a>
-        <a href="mailto:rekhasarat2304@gmail.com" class="hover:text-[#2A2226] whitespace-nowrap">rekhasarat2304@gmail.com</a>
-      </nav>
-    </div>
-
-    <div
-      class="mt-6 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
-    >
-      <p class="text-xs text-[#5A4E53] tabular-nums">© 2026 Blissful Holistic Hub. All rights reserved.</p>
-      <p class="text-xs text-[#5A4E53] tabular-nums">
-        Designed & Developed by <br />
-        <a
-          href="https://sunflowernetworks18.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 text-sm text-gray-900 underline hover:underline mt-0.5"
-        >
-          <img src="/images/apple-touch-icon.png" class="w-4 h-4" alt="" />
-          Sunflower Networks Private Limited
-        </a>
-        <br />
-        Wherever the Sun Rises, Our Network Reaches There. <br />
-        contact: 9866187805
-      </p>
-    </div>
-  </footer>
+  <app-footer></app-footer>
 
   <!-- Plan Enrollment Modal -->
   @if (modalOpen()) {
@@ -627,19 +544,59 @@
             </div>
           </div>
 
+          <!-- Early Bird Offer & Final Payable Breakdown (Shown Before Razorpay) -->
+<div class="rounded-xl border border-[#E6DCDA] bg-[#FAF8F6] p-4 text-sm space-y-2">
+  <div class="flex items-center justify-between text-[#5A4E53]">
+    <span>Plan Fee</span>
+    <span
+      [class]="
+        selectedPlanPricing().active
+          ? 'line-through text-[#706268] tabular-nums'
+          : 'font-semibold text-[#2A2226] tabular-nums'
+      "
+    >
+      {{ selectedPlanPricing().originalLabel }}
+    </span>
+  </div>
+
+  @if (selectedPlanPricing().active) {
+    <div class="flex items-center justify-between text-[#4E6857] font-medium">
+      <span>Early Bird Discount (Before 3 Dec 2026)</span>
+      <span class="tabular-nums">- {{ selectedPlanPricing().discountLabel }}</span>
+    </div>
+  }
+
+  <div class="pt-2 border-t border-[#E6DCDA] flex items-center justify-between text-base font-semibold text-[#2A2226]">
+    <span>Total Payable Now</span>
+    <span class="text-[#8E4A5C] tabular-nums">{{ selectedPlanPricing().finalLabel }}</span>
+  </div>
+</div>
+
+<p class="text-xs font-medium text-[#8E4A5C]">
+  {{ selectedPlan().value }} · {{ selectedPlanPricing().finalLabel }}
+</p>
+
+<button
+  type="submit"
+  [disabled]="submitting()"
+  class="w-full px-6 py-3.5 text-sm font-medium text-white bg-[#8E4A5C] hover:bg-[#753949] rounded-lg transition-colors min-h-[44px] disabled:opacity-60 cursor-pointer"
+>
+  {{ submitting() ? 'Submitting...' : 'Proceed to Enroll — ' + selectedPlanPricing().finalLabel }}
+</button>
+
           @if (errorMessage()) {
             <div role="alert" class="p-3.5 rounded-lg bg-[#FDF2F4] border border-[#E5B8C2] text-sm text-[#8E2A3F]">
               {{ errorMessage() }}
             </div>
           }
 
-          <button
+          <!-- <button
             type="submit"
             [disabled]="submitting()"
             class="w-full px-6 py-3.5 text-sm font-medium text-white bg-[#8E4A5C] hover:bg-[#753949] rounded-lg transition-colors min-h-[44px] disabled:opacity-60 cursor-pointer"
           >
             {{ submitting() ? 'Submitting...' : 'Proceed to Enroll — ' + selectedPlan().priceLabel }}
-          </button>
+          </button> -->
         </form>
       </div>
     </div>

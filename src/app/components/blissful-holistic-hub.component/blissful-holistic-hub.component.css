@@ -1,0 +1,94 @@
+/* @keyframes bhh-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes bhh-flash {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.97);
+  }
+}
+
+.animate-bhh-marquee {
+  display: flex;
+  width: max-content;
+  animation: bhh-marquee 28s linear infinite;
+}
+
+.group:hover .animate-bhh-marquee {
+  animation-play-state: paused;
+}
+
+.animate-bhh-flash {
+  animation: bhh-flash 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bhh-marquee,
+  .animate-bhh-flash {
+    animation: none;
+  }
+} */
+
+@keyframes bhh-rtl-stop-middle {
+  0% {
+    transform: translate3d(65%, 0, 0);
+  }
+  20% {
+    transform: translate3d(0%, 0, 0);
+  }
+  80% {
+    transform: translate3d(0%, 0, 0);
+  }
+  96% {
+    transform: translate3d(-65%, 0, 0);
+  }
+  100% {
+    transform: translate3d(65%, 0, 0);
+  }
+}
+
+@keyframes bhh-flash-offer {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+}
+
+.animate-bhh-rtl-middle {
+  display: inline-flex;
+  will-change: transform;
+  animation: bhh-rtl-stop-middle 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.group:hover .animate-bhh-rtl-middle {
+  animation-play-state: paused;
+}
+
+.animate-bhh-flash-offer {
+  display: inline-flex;
+  will-change: opacity, transform;
+  animation: bhh-flash-offer 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bhh-rtl-middle,
+  .animate-bhh-flash-offer {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}

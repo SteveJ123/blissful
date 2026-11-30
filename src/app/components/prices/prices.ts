@@ -2,6 +2,8 @@ import { Component, OnDestroy, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { Nav } from '../../nav/nav';
+import { Footer } from '../../footer/footer';
 
 declare global {
   interface Window {
@@ -50,7 +52,7 @@ export interface MonthSyllabus {
 @Component({
   selector: 'app-prices',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, Nav, Footer],
   styleUrl: './prices.css',
   templateUrl: './prices.html',
 })
@@ -268,10 +270,67 @@ isEarlyBirdActive(now: Date = new Date()): boolean {
   return now < this.earlyBirdCutoff;
 }
 
+// readonly isEarlyBirdActive = computed<boolean>(() => new Date() < this.earlyBirdCutoff);
+
+// readonly selectedPlanPricing = computed(() => {
+//   const plan = this.selectedPlan();
+//   const active = this.isEarlyBirdActive();
+//   const basePaise = plan.amountInPaise;
+//   const discountPaise = active ? this.earlyBirdDiscountPaise : 0;
+//   const finalPaise = Math.max(basePaise - discountPaise, 100);
+//   const formatRs = (paise: number) => `Rs ${Math.round(paise / 100).toLocaleString('en-IN')}/-`;
+
+//   return {
+//     active,
+//     basePaise,
+//     discountPaise,
+//     finalPaise,
+//     originalLabel: formatRs(basePaise),
+//     discountLabel: formatRs(discountPaise),
+//     finalLabel: formatRs(finalPaise),
+//   };
+// });
+
 getEffectiveAmountInPaise(plan: WellnessPlanOption, now: Date = new Date()): number {
   const discounted = plan.amountInPaise - this.earlyBirdDiscountPaise;
   return this.isEarlyBirdActive(now) ? Math.max(discounted, 100) : plan.amountInPaise;
 }
+
+readonly serverEarlyBirdActive = signal<boolean>(true);
+// private readonly earlyBirdDiscountPaise = 50000;
+
+async ngOnInit(): Promise<void> {
+  try {
+    const res = await fetch('https://blissfulholistichub.com/api/offer-status');
+    if (res) {
+      const status = await res.json();      
+      if (typeof status.earlyBirdActive === 'boolean') {
+        this.serverEarlyBirdActive.set(status.earlyBirdActive);
+      }
+    }
+  } catch {
+    // Keep current fallback if offline
+  }
+}
+
+readonly selectedPlanPricing = computed(() => {
+  const plan = this.selectedPlan();
+  const active = this.serverEarlyBirdActive();
+  const basePaise = plan.amountInPaise;
+  const discountPaise = active ? this.earlyBirdDiscountPaise : 0;
+  const finalPaise = Math.max(basePaise - discountPaise, 100);
+  const formatRs = (paise: number) => `Rs ${Math.round(paise / 100).toLocaleString('en-IN')}/-`;
+
+  return {
+    active,
+    basePaise,
+    discountPaise,
+    finalPaise,
+    originalLabel: formatRs(basePaise),
+    discountLabel: formatRs(discountPaise),
+    finalLabel: formatRs(finalPaise),
+  };
+});
 
   async onEnrollSubmit(): Promise<void> {
     this.errorMessage.set(null);
@@ -313,6 +372,9 @@ getEffectiveAmountInPaise(plan: WellnessPlanOption, now: Date = new Date()): num
     };
     // http://localhost:3000 
     this.submitting.set(true);
+          localStorage.setItem('register', JSON.stringify(plan));
+                window.location.href = '/thank-you';
+          
     
     // localStorage.setItem('register', JSON.stringify(plan));
     // window.location.href = '/thank-you';
