@@ -293,7 +293,10 @@ isEarlyBirdActive(now: Date = new Date()): boolean {
 
 getEffectiveAmountInPaise(plan: WellnessPlanOption, now: Date = new Date()): number {
   const discounted = plan.amountInPaise - this.earlyBirdDiscountPaise;
-  return this.isEarlyBirdActive(now) ? Math.max(discounted, 100) : plan.amountInPaise;
+  // return this.isEarlyBirdActive(now) ? Math.max(discounted, 100) : plan.amountInPaise;
+   return this.serverEarlyBirdActive()
+    ? Math.max(discounted, 100)
+    : plan.amountInPaise;
 }
 
 readonly serverEarlyBirdActive = signal<boolean>(true);
@@ -372,8 +375,8 @@ readonly selectedPlanPricing = computed(() => {
     };
     // http://localhost:3000 
     this.submitting.set(true);
-          localStorage.setItem('register', JSON.stringify(plan));
-                window.location.href = '/thank-you';
+          // localStorage.setItem('register', JSON.stringify(plan));
+          //       window.location.href = '/thank-you';
           
     
     // localStorage.setItem('register', JSON.stringify(plan));
