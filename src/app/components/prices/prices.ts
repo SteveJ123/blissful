@@ -116,7 +116,7 @@ export class Prices implements OnDestroy {
         'Your introduction to holistic wellness, self-discovery and mindful living.',
       priceLabel: 'Rs 1999/-',
       periodLabel: 'Face Yoga for Upper Face',
-      savingsLabel: ' Early Bird: Rs 500/- discount before 3rd December 2026',
+      savingsLabel: ' Early Bird: Rs 500/- discount',
       amountInPaise: 199900,
       ctaLabel: 'Select 1-Month Plan',
       cardClass: 'bg-white border border-[#E6DCDA] rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xs',
@@ -142,7 +142,7 @@ export class Prices implements OnDestroy {
         'A deeper journey towards emotional balance, inner healing and persnal growth.',
       priceLabel: 'Rs 3,999/-',
       periodLabel: 'Face Yoga for Upper Face and for the Mid Face',
-      savingsLabel: ' Early Bird: Rs 500/- discount before 3rd December 2026',
+      savingsLabel: ' Early Bird: Rs 500/- discount',
       amountInPaise: 399900,
       ctaLabel: 'Select 2-Month Plan',
       cardClass: 'bg-white border border-[#E6DCDA] rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xs',
@@ -174,7 +174,7 @@ export class Prices implements OnDestroy {
         'An immersive journey towards holistic well-being, self-empowerment and lasting lifestyle transformation',
       priceLabel: 'Rs 5,999/-',
       periodLabel: 'Face Yoga for Upper Face, Mid Face, and lower face',
-      savingsLabel: 'Early Bird: Rs 500/- discount before 3rd December 2026',
+      savingsLabel: 'Early Bird: Rs 500/- discount',
       amountInPaise: 599900,
       ctaLabel: 'Select 3-Month Plan',
       highlighted: true,
@@ -216,9 +216,9 @@ export class Prices implements OnDestroy {
     },
     {
       feature: 'Special Offer',
-      oneMonth: 'Rs 500 Early Bird Discount (< 3 Dec 2026)',
-      twoMonths: 'Rs 500 Early Bird Discount (< 3 Dec 2026)',
-      threeMonths: 'Rs 500 Early Bird Discount (< 3 Dec 2026)',
+      oneMonth: 'Rs 500 Early Bird Discount',
+      twoMonths: 'Rs 500 Early Bird Discount',
+      threeMonths: 'Rs 500 Early Bird Discount',
     },
     {
       feature: 'Plan Fee',
@@ -263,11 +263,19 @@ export class Prices implements OnDestroy {
   }
 
 // Early bird applies strictly before 3rd December 2026 (local time)
-private readonly earlyBirdCutoff = new Date(2026, 11, 3, 0, 0, 0, 0);
-private readonly earlyBirdDiscountPaise = 50000; // Rs 500 = 50,000 paise
+// private readonly earlyBirdCutoff = new Date(2026, 11, 3, 0, 0, 0, 0);
+// private readonly earlyBirdDiscountPaise = 50000; // Rs 500 = 50,000 paise
 
-isEarlyBirdActive(now: Date = new Date()): boolean {
-  return now < this.earlyBirdCutoff;
+// isEarlyBirdActive(now: Date = new Date()): boolean {
+//   return now < this.earlyBirdCutoff;
+// }
+
+private readonly earlyBirdDiscountPaise = 50000; // ₹500
+
+// readonly serverEarlyBirdActive = signal<boolean>(true);
+
+isEarlyBirdActive(): boolean {
+  return true;
 }
 
 // readonly isEarlyBirdActive = computed<boolean>(() => new Date() < this.earlyBirdCutoff);
@@ -303,17 +311,18 @@ readonly serverEarlyBirdActive = signal<boolean>(true);
 // private readonly earlyBirdDiscountPaise = 50000;
 
 async ngOnInit(): Promise<void> {
-  try {
-    const res = await fetch('https://blissfulholistichub.com/api/offer-status');
-    if (res) {
-      const status = await res.json();      
-      if (typeof status.earlyBirdActive === 'boolean') {
-        this.serverEarlyBirdActive.set(status.earlyBirdActive);
-      }
-    }
-  } catch {
-    // Keep current fallback if offline
-  }
+  // try {
+  //   const res = await fetch('https://blissfulholistichub.com/api/offer-status');
+  //   if (res) {
+  //     const status = await res.json();      
+  //     if (typeof status.earlyBirdActive === 'boolean') {
+  //       this.serverEarlyBirdActive.set(status.earlyBirdActive);
+  //     }
+  //   }
+  // } catch {
+  //   // Keep current fallback if offline
+  // }
+    this.serverEarlyBirdActive.set(true);
 }
 
 readonly selectedPlanPricing = computed(() => {
@@ -450,6 +459,26 @@ readonly selectedPlanPricing = computed(() => {
       this.submitting.set(false);
     }
   }
+
+
+// ₹500 discount (50000 paise)
+private readonly discountInPaise = 50000;
+
+// Calculate discounted price
+getDiscountedAmountInPaise(plan: WellnessPlanOption): number {
+  return Math.max(
+    plan.amountInPaise - this.discountInPaise,
+    0
+  );
+}
+
+// Format amount in Indian currency
+formatPrice(amountInPaise: number): string {
+  return `Rs ${(
+    amountInPaise / 100
+  ).toLocaleString('en-IN')}/-`;
+}
+
 
   ngOnDestroy(): void {
     document.body.style.overflow = '';
