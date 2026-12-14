@@ -1,9 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Nav } from '../../nav/nav';
 import { Footer } from '../../footer/footer';
+import { Seo } from '../../seo';
 
 interface ContactFormModel {
   name: string;
@@ -19,7 +20,7 @@ interface ContactFormModel {
   styleUrl: './contact.css',
   templateUrl: './contact.html',
 })
-export class Contact {
+export class Contact implements OnInit{
   private router = inject(Router);
 
     mobileMenuOpen = signal(false);
@@ -50,6 +51,16 @@ export class Contact {
   submitted = signal(false);
   errorMessage = signal<string | null>(null);
   copiedPhone = signal(false);
+
+  private seo = inject(Seo);
+
+  ngOnInit(): void {
+  this.seo.updateSEO(
+    'Contact Us | Blissful Holistic Hub',
+    'Contact Blissful Holistic Hub in SR Nagar, Hyderabad for enquiries about Face Yoga, holistic wellness programs, course plans and registrations. Get in touch with our team.',
+    'https://blissfulholistichub.com/contact'
+  );
+}
 
   submitInquiry(): void {
     this.errorMessage.set(null);

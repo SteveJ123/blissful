@@ -1,9 +1,10 @@
-import { Component, OnDestroy, computed, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Nav } from '../../nav/nav';
 import { Footer } from '../../footer/footer';
+import { Seo } from '../../seo';
 
 declare global {
   interface Window {
@@ -56,7 +57,7 @@ export interface MonthSyllabus {
   styleUrl: './prices.css',
   templateUrl: './prices.html',
 })
-export class Prices implements OnDestroy {
+export class Prices implements  OnInit, OnDestroy {
   mobileMenuOpen = signal(false);
   modalOpen = signal(false);
   submitting = signal(false);
@@ -278,6 +279,10 @@ isEarlyBirdActive(): boolean {
   return true;
 }
 
+private seo = inject(Seo);
+
+
+
 // readonly isEarlyBirdActive = computed<boolean>(() => new Date() < this.earlyBirdCutoff);
 
 // readonly selectedPlanPricing = computed(() => {
@@ -322,6 +327,16 @@ async ngOnInit(): Promise<void> {
   // } catch {
   //   // Keep current fallback if offline
   // }
+// SEO Configuration
+  this.seo.updateSEO(
+    'Face Yoga Pricing Plans | Blissful Holistic Hub',
+    'Explore 1-month, 2-month and 3-month Face Yoga programs at Blissful Holistic Hub. Compare pricing, live sessions, course benefits and enrol in our holistic wellness programs.',
+    'https://blissfulholistichub.com/prices'
+  );
+
+  // Existing early bird discount logic
+  this.serverEarlyBirdActive.set(true);
+
     this.serverEarlyBirdActive.set(true);
 }
 

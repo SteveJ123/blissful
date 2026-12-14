@@ -1,10 +1,11 @@
-import { Component, inject, OnDestroy, signal } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 import { Nav } from '../../nav/nav';
 import { Footer } from '../../footer/footer';
+import { Seo } from '../../seo';
 
 declare global {
   interface Window {
@@ -36,7 +37,7 @@ interface FaqItem {
   styleUrl: './blissful-holistic-hub.component.css',
   templateUrl: './blissful-holistic-hub.component.html',
 })
-export class BlissfulHolisticHubComponent {
+export class BlissfulHolisticHubComponent implements OnInit {
   // Navigation & Modal state
   mobileMenuOpen = signal(false);
   registerModalOpen = signal(false);
@@ -47,6 +48,15 @@ export class BlissfulHolisticHubComponent {
   comparisonMode = signal<'side-by-side' | 'slider'>('side-by-side');
   sliderPercent = signal(50);
 
+   private seo = inject(Seo);
+
+  ngOnInit(): void {
+  this.seo.updateSEO(
+    'Blissful Holistic Hub | Face Yoga & Holistic Wellness',
+    'Join Blissful Holistic Hub for a 3-day online wellness program featuring face yoga, Sukshma Vyayama, chanting, breathing practices and holistic wellness guidance.',
+    'https://blissfulholistichub.com/'
+  );
+}
   // Schedule tabs state
   activeDayId = signal<'day1' | 'day2' | 'day3'>('day1');
 

@@ -1,12 +1,13 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Service } from '../../service';
 import { Nav } from '../../nav/nav';
 import { Footer } from '../../footer/footer';
+import { Seo } from '../../seo';
 
-export interface ShopProduct {
+export interface ShopProduct  {
   id: string;
   name: string;
   price: number;
@@ -21,7 +22,7 @@ export interface ShopProduct {
   styleUrl: './shop.css',
   templateUrl: './shop.html',
 })
-export class Shop {
+export class Shop implements OnInit {
 private shopService = inject(Service);
 modalOpen = signal(false);
   readonly currentRole = this.shopService.role;
@@ -42,8 +43,14 @@ modalOpen = signal(false);
 
   // Confirmation Popup State
   confirmDialog = signal<any | null>(null);
+  private seo = inject(Seo);
 
   ngOnInit(): void {
+    this.seo.updateSEO(
+    'Online Wellness Shop | Blissful Holistic Hub',
+    'Explore wellness products at Blissful Holistic Hub. Discover products selected to support your face yoga, holistic wellness and healthy lifestyle journey.',
+    'https://blissfulholistichub.com/shop'
+  );
     this.loadProducts();
   }
 
