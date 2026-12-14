@@ -158,11 +158,12 @@
 
     <!-- Product Catalog Grid -->
     <div class="mt-10">
-      @if (loading()) {
+      @if (isloading()) {
         <div class="bg-white border border-[#E6DCDA] rounded-2xl p-10 text-center text-sm text-[#5A4E53]">
           Loading products...
         </div>
-      } @else if (products().length === 0) {
+      } @else if (itemProducts?.length === 0) {
+        -------------
         <div class="bg-white border border-[#E6DCDA] rounded-2xl p-10 text-center">
           <p class="text-base font-medium text-[#2A2226]">No products available yet</p>
           <p class="text-sm text-[#5A4E53] mt-1">
@@ -175,7 +176,7 @@
         </div>
       } @else {
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          @for (product of products(); track product.id) {
+          @for (product of itemProducts; track product.id) {
             <article class="bg-white border border-[#E6DCDA] rounded-2xl overflow-hidden shadow-2xs flex flex-col justify-between">
               <div>
                 <div class="aspect-[4/4] bg-[#F3ECEA] border-b border-[#E6DCDA] overflow-hidden">

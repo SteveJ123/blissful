@@ -72,7 +72,8 @@ private platformId = inject(PLATFORM_ID);
     return this.http.get<any[]>(this.apiUrl).pipe(
       tap({
         next: (items:any) => {
-          this.products.set(items.products ?? []);
+          // this.products.set(items.products ?? []);
+          return items.products;
           this.loading.set(false);
         },
         error: () => this.loading.set(false),

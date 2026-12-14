@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -29,6 +29,7 @@ modalOpen = signal(false);
   readonly isAdmin = this.shopService.isAdmin;
   readonly products = this.shopService.products;
   readonly loading = this.shopService.loading;
+  isloading = signal(true);
 
   name = '';
   price: number | null = null;
@@ -44,6 +45,8 @@ modalOpen = signal(false);
   // Confirmation Popup State
   confirmDialog = signal<any | null>(null);
   private seo = inject(Seo);
+  private cd = inject(ChangeDetectorRef);
+  itemProducts: any = [];
 
   ngOnInit(): void {
     this.seo.updateSEO(
@@ -55,8 +58,11 @@ modalOpen = signal(false);
   }
 
   loadProducts(){
-    this.shopService.loadProducts().subscribe({
-      error: () => this.errorMessage.set('Could not load products.'),
+    this.shopService.loadProducts().subscribe((item:any)=>{
+      console.log("item", item)
+      this.itemProducts = item.products;
+      this.cd.detectChanges();
+      this.isloading.set(false);      
     });
   }
 

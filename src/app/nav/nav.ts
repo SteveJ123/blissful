@@ -337,7 +337,15 @@ export class Nav {
 
   
 
+  // ngOnDestroy(): void {
+  //   document.body.style.overflow = '';
+  // }
+
+
   ngOnDestroy(): void {
-    document.body.style.overflow = '';
+  if (typeof document !== 'undefined') {
+    // your existing document cleanup code at line 341
+      document.body.style.overflow = '';
   }
+}
 }
